@@ -100,7 +100,8 @@ func (s *Server) setupRouter() {
 			r.Post("/{id}/complete", s.completeItem)
 		})
 		r.Route("/rules", func(r chi.Router) {
-			r.With(s.requireRoles(auth.RuleManagerRoles()...)).Post("/", s.createRule)
+			managerRoles := auth.RuleManagerRoles()
+			r.With(s.requireRoles(managerRoles...)).Post("/", s.createRule)
 			r.Get("/", s.listRules)
 			r.Get("/{version}", s.getRule)
 		})
